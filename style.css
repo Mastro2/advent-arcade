@@ -62,3 +62,10 @@
 
 /* Capitolo 21: pista cifrata responsive */
 .c21-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr);gap:18px;align-items:start}.c21-sky{background:radial-gradient(circle at 60% 25%,#214d75,#0c1e39 72%);border:2px solid #c9a85d;border-radius:16px;padding:8px;min-width:0}.c21-svg{display:block;width:100%;height:auto;max-height:640px;touch-action:manipulation;user-select:none}.c21-point{cursor:pointer;outline:none}.c21-point:focus-visible circle:first-child{stroke:#ffd76c;stroke-width:2}.c21-point.active circle:first-child{stroke:#ffd76c;stroke-width:1.6}.c21-point.hint circle:first-child{fill:#ffd76c66;stroke:#ffdd75;stroke-width:2}.c21-sidebar{background:#142c47;color:#f5f4ed;border-radius:14px;padding:16px}.c21-sidebar .muted{color:#d4dfeb}.c21-next{font-size:52px;font-weight:900;color:#ffe08c;text-align:center}.c21-reveal{padding:10px;border:1px solid #d5ac55;border-radius:12px;margin:12px 0;background:#27455b}.c21-reveal h3{color:#ffe08c}.c21-sidebar .actions{display:flex;flex-wrap:wrap;gap:7px}.c21-sidebar .actions button{font-size:13px}@media(max-width:700px){.c21-layout{grid-template-columns:1fr}.c21-sidebar{padding:12px}.c21-next{font-size:38px}.c21-sky{padding:3px}.c21-svg{max-height:none}}
+
+/* Chapter 21 refinements: larger map, accessible touch targets */
+.c21-layout{grid-template-columns:minmax(0,1.8fr) minmax(210px,.7fr)}
+.c21-svg{max-height:none;min-height:360px;touch-action:manipulation}
+.c21-point circle:first-child{pointer-events:all}
+.c21-point text{pointer-events:none;paint-order:stroke;stroke:#0c1e39;stroke-width:2px;stroke-linejoin:round}
+@media(max-width:700px){.c21-layout{grid-template-columns:1fr}.c21-svg{min-height:0}.c21-sidebar{position:static}}
