@@ -60,12 +60,53 @@
 /* Capitolo 20 — Endless runner responsive */
 .fly20-stage{width:100%;max-width:900px;margin:12px auto;border:3px solid #d5ad5d;border-radius:14px;overflow:hidden;background:#142b4b;touch-action:none}.fly20-stage canvas{display:block;width:100%;height:auto;touch-action:none;user-select:none}.fly20-hud{font-weight:800;text-align:center;color:#ffe4a0;padding:10px;background:#1a3551;border-radius:10px;max-width:900px;margin:auto}.fly20-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.fly20-actions button{touch-action:none;user-select:none}.fly20-option{display:block;margin:14px;text-align:center}.fly20-results{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:20px auto}.fly20-results>*{padding:10px 15px;border:1px solid #bca36b;border-radius:10px}.fly20-results strong{font-size:25px}@media(max-width:600px){.fly20-actions{gap:5px}.fly20-actions button{padding:12px 9px;font-size:12px}#fly20hold{min-height:60px;flex:1 1 100%}}
 
-/* Capitolo 21: pista cifrata responsive */
-.c21-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(210px,.7fr);gap:18px;align-items:start}.c21-sky{background:radial-gradient(circle at 60% 25%,#214d75,#0c1e39 72%);border:2px solid #c9a85d;border-radius:16px;padding:8px;min-width:0}.c21-svg{display:block;width:100%;height:auto;max-height:640px;touch-action:manipulation;user-select:none}.c21-point{cursor:pointer;outline:none}.c21-point:focus-visible circle:first-child{stroke:#ffd76c;stroke-width:2}.c21-point.active circle:first-child{stroke:#ffd76c;stroke-width:1.6}.c21-point.hint circle:first-child{fill:#ffd76c66;stroke:#ffdd75;stroke-width:2}.c21-sidebar{background:#142c47;color:#f5f4ed;border-radius:14px;padding:16px}.c21-sidebar .muted{color:#d4dfeb}.c21-next{font-size:52px;font-weight:900;color:#ffe08c;text-align:center}.c21-reveal{padding:10px;border:1px solid #d5ac55;border-radius:12px;margin:12px 0;background:#27455b}.c21-reveal h3{color:#ffe08c}.c21-sidebar .actions{display:flex;flex-wrap:wrap;gap:7px}.c21-sidebar .actions button{font-size:13px}@media(max-width:700px){.c21-layout{grid-template-columns:1fr}.c21-sidebar{padding:12px}.c21-next{font-size:38px}.c21-sky{padding:3px}.c21-svg{max-height:none}}
+@media(max-width:700px){}
 
-/* Chapter 21 refinements: larger map, accessible touch targets */
-.c21-layout{grid-template-columns:minmax(0,1.8fr) minmax(210px,.7fr)}
-.c21-svg{max-height:none;min-height:360px;touch-action:manipulation}
-.c21-point circle:first-child{pointer-events:all}
-.c21-point text{pointer-events:none;paint-order:stroke;stroke:#0c1e39;stroke-width:2px;stroke-linejoin:round}
-@media(max-width:700px){.c21-layout{grid-template-columns:1fr}.c21-svg{min-height:0}.c21-sidebar{position:static}}
+
+@media(max-width:700px){}
+/* Capitolo 21: il telescopio degli specchi */
+.c21-steps{display:flex;gap:8px;justify-content:center;margin:2px 0 10px}
+.c21-steps span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:#1b2c47;border:1px solid #46618a;color:#9fb4d0}
+.c21-steps span.now{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px #ffda7c66}
+.c21-steps span.done{background:var(--gold);border-color:var(--gold);color:#19243a}
+.c21-stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.c21-stats span{background:#1b2c47;border:1px solid #3f5878;border-radius:999px;padding:7px 13px;font-size:14px}
+.c21-wrap{max-width:600px;margin:12px auto}
+.c21-sky{background:radial-gradient(circle at 60% 25%,#214d75,#0c1e39 72%);border:2px solid #c9a85d;border-radius:16px;padding:6px;min-width:0}
+.c21-svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.c21-gc{fill:#0f2a4a55;stroke:#4b78a655;stroke-width:1}
+.c21-beam-glow{fill:none;stroke:#ffd76c;stroke-opacity:.28;stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.c21-beam-core{fill:none;stroke:#fff6cf;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.c21-emitter rect{fill:#c9d6e8;stroke:#ffda7c;stroke-width:2}
+.c21-emitter .lens{fill:#fff0b0}
+.c21-pad{fill:#1c4268aa;stroke:#63c7f2;stroke-width:1.6;stroke-dasharray:3 3}
+.c21-cell-r{cursor:pointer;outline:none}
+.c21-cell-r:hover .c21-pad{fill:#25557f}
+.c21-cell-r:focus-visible .c21-pad{stroke:var(--mint);stroke-width:3;stroke-dasharray:none}
+.c21-hit{fill:transparent}
+.c21-mir{transition:transform .22s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:center}
+.c21-mir .bg,.c21-fixed .bg{stroke:#071a2f;stroke-width:12;stroke-linecap:round}
+.c21-mir .fg{stroke:#9be8ff;stroke-width:7;stroke-linecap:round}
+.c21-fixed .fg{stroke:#aab6c8;stroke-width:7;stroke-linecap:round}
+.c21-fixed circle{fill:#5d6b80;stroke:#dfe7f2;stroke-width:1}
+.c21-turn{fill:#8fe3ff;font-size:13px;font-weight:900;pointer-events:none}
+.c21-wall path{fill:#3a4658;stroke:#6f809a;stroke-width:2;stroke-linejoin:round}
+.c21-wall circle{fill:#2b3546}
+.c21-crystal polygon{fill:#8b6ff0;fill-opacity:.55;stroke:#d9ceff;stroke-width:2}
+.c21-crystal .in{fill:#e9e2ff;fill-opacity:.7;stroke:none}
+.c21-star .body{fill:#0c1e39;stroke:#a9cdf5;stroke-width:1.8;stroke-linejoin:round}
+.c21-star .halo{fill:#ffd36b;opacity:0}
+.c21-star.lit .body{fill:#ffd36b;stroke:#fff3c0;transform-box:fill-box;transform-origin:center;animation:c21pop .45s ease-out}
+.c21-star.lit .halo{opacity:.3}
+.c21-hint .c21-pad{stroke:var(--gold);stroke-width:3;stroke-dasharray:none;animation:c21pulse 1s ease-in-out infinite}
+.c21-solved .c21-cell-r{pointer-events:none}
+.c21-solved .c21-beam-core{stroke:#fff}
+.c21-reveal{margin-top:16px;padding:18px;border:1px solid #d5ac55;border-radius:14px;background:#27455b;text-align:center;animation:c21in .5s ease-out}
+.c21-reveal[hidden]{display:none}
+.c21-reveal h3{color:#ffe08c;margin:6px 0}
+.c21-fig{font-size:62px;line-height:1.1;filter:drop-shadow(0 0 14px #ffd76c)}
+.c21-controls button{font-size:14px}
+@keyframes c21pop{0%{transform:scale(.5)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes c21pulse{50%{fill:#6b5a1f;stroke-opacity:.5}}
+@keyframes c21in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.c21-mir{transition:none}.c21-star.lit .body,.c21-hint .c21-pad,.c21-reveal{animation:none}}
