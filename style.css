@@ -110,3 +110,82 @@
 @keyframes c21pulse{50%{fill:#6b5a1f;stroke-opacity:.5}}
 @keyframes c21in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.c21-mir{transition:none}.c21-star.lit .body,.c21-hint .c21-pad,.c21-reveal{animation:none}}
+/* Sezione 22: escape room */
+.e22-steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 10px}
+.e22-steps span{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:800;background:#1b2c47;border:1px solid #46618a;color:#9fb4d0}
+.e22-steps .now{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px #ffda7c55}
+.e22-steps .done{background:var(--gold);border-color:var(--gold);color:#19243a}
+.e22-scene{position:relative;width:100%;max-width:min(640px,72vh);margin:0 auto;aspect-ratio:1/1;border:3px solid #c9a85d;border-radius:14px;overflow:hidden;background:#1a1020;outline:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.e22-scene[data-miss]:not([data-miss=""])::before{content:"Immagine mancante: " attr(data-miss);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#ffda7c;z-index:1}
+.e22-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.e22-spot{position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:pointer;border-radius:8px;z-index:2}
+.e22-spot::after{content:"";position:absolute;inset:-6px}
+.e22-spot:hover,.e22-spot:focus-visible{box-shadow:inset 0 0 0 2px #ffda7caa;background:#ffda7c14;outline:none}
+.e22-scene.show .e22-spot{box-shadow:inset 0 0 0 2px #ffda7c;background:#ffda7c26;animation:e22ping 1s ease-in-out 2}
+.e22-arrow{position:absolute;bottom:8px;width:56px;height:46px;border:2px solid #ffda7c;background:#0b1426b8;color:#ffda7c;font-size:20px;border-radius:10px;z-index:3;cursor:pointer;padding:0}
+.e22-arrow.l{left:6px}.e22-arrow.r{right:6px}
+.e22-arrow:hover,.e22-arrow:focus-visible{background:#1b2c47;outline:none}
+.e22-wall{position:absolute;left:50%;top:8px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:#0b1426c4;color:#ffda7c;font-size:12px;font-weight:800;pointer-events:none;white-space:nowrap;z-index:3}
+.e22-glow{position:absolute;pointer-events:none;background:radial-gradient(ellipse at center,#ffd76c88,#ffd76c00 70%);mix-blend-mode:screen;animation:e22glow 2.4s ease-in-out infinite;z-index:1}
+.e22-lights{position:absolute;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,#fff1a666,#ff9b3d33 45%,#0000 72%);mix-blend-mode:screen;animation:e22glow 1.6s ease-in-out infinite;z-index:1}
+.e22-dooropen{position:absolute;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,#fff3b8,#ffd76c 40%,#b9791f 80%);border-radius:40% 40% 4px 4px/18% 18% 4px 4px;z-index:1;box-shadow:0 0 30px #ffd76caa}
+.e22-sign{position:absolute;pointer-events:none;display:grid;place-items:center;background:#f4e2b0;color:#5a3a22;font-weight:900;font-size:clamp(7px,1.9vw,13px);letter-spacing:.06em;border-radius:6px;z-index:1;border:2px solid #c9a85d}
+.e22-tic{display:flex;gap:10px;align-items:flex-start;background:#162946;border:2px solid #46618a;border-radius:12px;padding:10px 12px;margin:12px auto 0;max-width:640px;min-height:78px;font-size:14px;line-height:1.45}
+.e22-tic .avatar{font-size:30px;flex:none}
+.e22-inv{display:flex;gap:8px;justify-content:center;margin:12px auto;max-width:640px}
+.e22-it{width:52px;height:52px;box-sizing:border-box;border:2px solid #46618a;background:#162946;border-radius:10px;display:grid;place-items:center;font-size:26px;position:relative;padding:0;color:inherit}
+.e22-it.empty{opacity:.45}
+button.e22-it{cursor:pointer;border-color:#c9a85d}
+.e22-it small{position:absolute;right:3px;bottom:1px;font-size:10px;font-weight:800;color:#ffda7c}
+.e22-actions{justify-content:center}
+.e22-actions button{font-size:14px}
+.e22-modal{position:fixed;inset:0;background:#050b17e0;display:grid;place-items:center;z-index:60;padding:12px}
+.e22-modal[hidden]{display:none}
+.e22-box{position:relative;background:#14233d;border:2px solid #c9a85d;border-radius:16px;padding:18px 16px 16px;max-width:520px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.e22-box h3{margin:0 28px 8px;color:#ffe08c}
+.e22-x{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;border:2px solid #46618a;background:#1b2c47;color:#dbe6f5;font-size:16px;cursor:pointer;padding:0}
+.e22-note{color:#c9d6e8;font-size:14px;line-height:1.5}
+.e22-msg{min-height:22px;color:#70e5bb;font-weight:700;font-size:14px;margin:10px 0 0}
+.e22-row{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.e22-bells{display:flex;gap:6px;justify-content:center;align-items:flex-end;margin:14px 0 6px;flex-wrap:wrap}
+.e22-bell{background:transparent;border:0;cursor:pointer;line-height:1;padding:4px;filter:drop-shadow(0 0 6px #ffd76c88);transform-origin:50% 0}
+.e22-bell:active{animation:e22swing .35s}
+.e22-dots{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.e22-dots i{width:12px;height:12px;border-radius:50%;border:2px solid #46618a}
+.e22-dots i.on{background:var(--gold);border-color:var(--gold)}
+.e22-boardsvg,.e22-treesvg,.e22-globesvg,.e22-hoursvg{width:100%;max-width:320px;height:auto;display:block;margin:10px auto}
+.e22-slots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.e22-sl{width:48px;height:48px;border-radius:50%;border:2px dashed #7aa2cc;display:grid;place-items:center;font-size:26px;background:#10294a}
+.e22-balls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0;align-items:center}
+.e22-ball,.e22-emb{width:56px;height:56px;border-radius:50%;border:2px solid #9cc2ea;background:radial-gradient(circle at 35% 30%,#fff9,#9cc2ea55);font-size:28px;cursor:pointer;padding:0}
+.e22-ball:disabled{opacity:.25;cursor:default}
+.e22-emb.sel,.e22-orn.sel{outline:3px solid var(--gold);outline-offset:2px}
+.e22-orn{width:46px;height:46px;border-radius:50%;border:3px solid #fff8;cursor:pointer;padding:0}
+.e22-pieces{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:260px;margin:12px auto}
+.e22-piece{border:2px dashed #8a5a2b;background:#f1dfb0;padding:0;cursor:pointer;line-height:0;border-radius:4px}
+.e22-piece.sel{outline:3px solid var(--gold);outline-offset:1px}
+.e22-cardsvg{width:100%;max-width:240px;display:block;margin:10px auto;filter:drop-shadow(0 4px 10px #0008)}
+.e22-hook{cursor:pointer}
+.e22-treesvg .bulb{animation:e22glow 1.2s ease-in-out infinite}
+.e22-globewrap{position:relative;max-width:240px;margin:0 auto}
+.e22-flakes{position:absolute;left:12%;top:8%;width:76%;height:64%;pointer-events:none;overflow:hidden;border-radius:50%}
+.e22-flakes i{position:absolute;top:-6%;width:6px;height:6px;border-radius:50%;background:#fff;animation:e22flake 1.6s linear forwards}
+.e22-hoursvg .sand-top,.e22-hoursvg .sand-bot{transform-box:fill-box}
+.e22-hoursvg .sand-top{transform-origin:50% 100%}
+.e22-hoursvg .sand-bot{transform-origin:50% 100%;transform:scaleY(.05)}
+.e22-hoursvg.run .sand-top{animation:e22top 4s linear forwards}
+.e22-hoursvg.run .sand-bot{animation:e22bot 4s linear forwards}
+.e22-hoursvg.done .sand-top{transform:scaleY(.02)}
+.e22-hoursvg.done .sand-bot{transform:scaleY(1)}
+.e22-seals{display:flex;gap:12px;justify-content:center;margin:14px 0}
+.e22-seal{width:68px;height:68px;border-radius:50%;border:3px solid #7a1f24;background:radial-gradient(circle at 35% 30%,#e04a4a,#8d1b21);color:#fff;font-size:30px;cursor:pointer;padding:0}
+.e22-seal.full{background:radial-gradient(circle at 35% 30%,#ffe9a8,#c9892b);border-color:#ffda7c}
+.shake{animation:e22shake .35s}
+@keyframes e22ping{50%{background:#ffda7c40}}
+@keyframes e22glow{50%{opacity:.55}}
+@keyframes e22swing{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@keyframes e22shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes e22flake{to{top:104%;transform:translateX(10px)}}
+@keyframes e22top{to{transform:scaleY(.02)}}
+@keyframes e22bot{to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.e22-glow,.e22-lights,.e22-treesvg .bulb,.e22-bell:active,.shake,.e22-scene.show .e22-spot{animation:none}}
